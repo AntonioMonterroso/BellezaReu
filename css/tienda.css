@@ -11,6 +11,8 @@
   color-scheme: dark;
 }
 *, ::before, ::after { box-sizing: border-box; }
+::-webkit-scrollbar { display: none; }
+@supports not selector(::-webkit-scrollbar) { * { scrollbar-width: none; } }
 html { -webkit-text-size-adjust: 100%; scroll-padding-top: 75px; }
 body { margin: 0; font: 400 1rem/1.5 var(--texto); color: var(--tinta); background: var(--fondo); overflow-x: clip; }
 img, svg { display: block; max-width: 100%; }

@@ -10,6 +10,8 @@
   color-scheme: dark;
 }
 *, ::before, ::after { box-sizing: border-box; }
+::-webkit-scrollbar { display: none; }
+@supports not selector(::-webkit-scrollbar) { * { scrollbar-width: none; } }
 html { scroll-padding-top: 84px; -webkit-text-size-adjust: 100%; }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 body { margin: 0; font: 400 1.0625rem/1.55 "Albert Sans", sans-serif; color: var(--tinta); background: var(--fondo); overflow-x: clip; }
@@ -117,6 +119,7 @@ figcaption b { display: block; color: var(--tinta); font-size: 1.125rem; }
 
 .cubre { display: grid; grid-template-columns: 1fr 1fr; gap: 0 48px; margin-top: 32px; border-top: 2px solid var(--acento); }
 .cubre li { padding: 16px 0; border-bottom: 1px solid var(--linea); }
+.cubre .ancho { grid-column: 1 / -1; }
 .cubre b { display: block; font-size: 1.1875rem; }
 .cambios-m { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 36px; }
 .cambios-m > div { padding: 28px; border-radius: 24px; background: var(--tarjeta); }
@@ -205,7 +208,12 @@ details p { padding: 0 32px 20px 0; max-width: 42em; }
   .qr { grid-template-columns: 128px 1fr; gap: 24px; align-items: center; margin-top: 36px; font-size: 13pt; }
   .qr img { width: 128px; border-radius: 12px; }
   .qr b { display: block; font-size: 16pt; }
-  #mensualidad .caja { padding-top: .6in; }
+  #mensualidad { font-size: 10.5pt; }
+  #mensualidad .caja { padding-top: .55in; }
+  #mensualidad .cubre li { padding: 9px 0; }
+  #mensualidad .cambios-m > div { padding: 18px 22px; }
+  #mensualidad .cambios-m li { padding-block: 4px; }
+  #mensualidad .cambios-m li::before { top: .75em; }
   #mensualidad h2 { font-size: 30pt; }
   #mensualidad .cubre, #mensualidad .crecer { margin-top: 24px; }
   #mensualidad .cambios-m { margin-top: 26px; }
