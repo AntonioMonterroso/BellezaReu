@@ -13,8 +13,6 @@ botones.forEach((b, k) => b.addEventListener("click", () => elegir(k)));
 elegir(1);
 
 const raiz = document.documentElement, CLAVE = "bellezareu.cotizacion.tema";
-const guardado = localStorage.getItem(CLAVE);
-raiz.dataset.tema = guardado || (matchMedia("(prefers-color-scheme: dark)").matches ? "oscuro" : "claro");
 document.getElementById("tema").addEventListener("click", () => {
   raiz.dataset.tema = raiz.dataset.tema === "oscuro" ? "claro" : "oscuro";
   localStorage.setItem(CLAVE, raiz.dataset.tema);

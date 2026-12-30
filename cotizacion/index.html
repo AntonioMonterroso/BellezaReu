@@ -12,9 +12,27 @@
 <meta property="og:image" content="https://studiomonterroso.com/BellezaReu/img/marca/logo.png">
 <link rel="icon" href="../img/marca/icono.png">
 <link rel="stylesheet" href="../css/fuentes.css?v=4">
-<link rel="stylesheet" href="cotizacion.css?v=4">
+<link rel="stylesheet" href="cotizacion.css?v=6">
+<link rel="stylesheet" href="intro-m.css?v=6">
+<script>
+(() => {
+  const r = document.documentElement;
+  let t = null;
+  try { t = localStorage.getItem("bellezareu.cotizacion.tema"); } catch (e) {}
+  r.dataset.tema = t || (matchMedia("(prefers-color-scheme: dark)").matches ? "oscuro" : "claro");
+  const n = performance.getEntriesByType("navigation")[0], tipo = n ? n.type : "navigate";
+  if (tipo === "reload" || (tipo === "navigate" && !location.hash)) r.classList.add("con-intro");
+})();
+</script>
 </head>
 <body>
+<div class="intro" id="intro" aria-hidden="true">
+  <div class="intro-m">
+    <span class="intro-tinta"><svg class="logo-m" viewBox="0 0 1797 1449" aria-hidden="true" focusable="false"><use href="img/m-trazo.svg#mo-M"/></svg></span>
+    <svg viewBox="0 0 1797 1449" focusable="false"><use class="intro-guia" href="img/m-trazo.svg#mo-M"/><use class="intro-trazo" href="img/m-trazo.svg#mo-M"/></svg>
+    <svg class="intro-luz" viewBox="0 0 1797 1449" focusable="false"><defs><linearGradient id="luz-m" gradientUnits="userSpaceOnUse" x1="-9000" y1="0" x2="-1000" y2="0"><stop offset="0" stop-opacity="0"/><stop offset=".5" stop-opacity=".95"/><stop offset="1" stop-opacity="0"/><animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="28000 0" begin="1.52s" dur="0.42s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0.45 0 0.25 1"/></linearGradient></defs><use href="img/m-trazo.svg#mo-M" style="fill:url(#luz-m)"/></svg>
+  </div>
+</div>
 <a class="saltar" href="#contenido">Ir al contenido</a>
 <header class="barra">
   <a class="barra-marca" href="#inicio" title="Vuelve al inicio de la cotización"><img src="../img/marca/logo.webp" width="855" height="415" alt="Belleza_Reu"></a>
@@ -31,7 +49,7 @@
 
 <section class="hoja portada" id="inicio">
   <div class="caja">
-    <div class="firma"><span class="placa"><img src="img/firma-m.png" alt=""></span><p><b>Monterroso Dev Studio</b>Sistemas a la medida</p></div>
+    <div class="firma" id="firma"><svg class="logo-m" viewBox="0 0 1797 1449" aria-hidden="true" focusable="false"><use href="img/m-trazo.svg#mo-M"/></svg><p><b>Monterroso Dev Studio</b>Sistemas a la medida</p></div>
     <img class="logo-cliente" src="../img/marca/logo.webp" width="855" height="415" alt="Belleza_Reu, Belleza y Estilo">
     <div class="portada-texto">
       <p class="sobre">Cotización de servicios</p>
@@ -201,7 +219,7 @@
     <p class="elegido solo-web" id="elegido" aria-live="polite"></p>
     <a class="boton claro grande" id="escribir" href="https://wa.me/50237645139" target="_blank" rel="noopener" title="Abre WhatsApp con el plan elegido"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.300-4A8 8 0 1 1 8.500 19z"/></svg>Escribir por WhatsApp</a>
     <div class="contacto">
-      <span class="placa"><img src="img/firma-m.png" alt=""></span>
+      <svg class="logo-m" viewBox="0 0 1797 1449" aria-hidden="true" focusable="false"><use href="img/m-trazo.svg#mo-M"/></svg>
       <p><b>Antonio Monterroso</b>Monterroso Dev Studio<br>WhatsApp 3764-5139<br><a href="https://studiomonterroso.com" title="Abre la página de Monterroso Dev Studio">studiomonterroso.com</a></p>
       <p class="demo-link"><b>Demostración</b><a href="https://studiomonterroso.com/BellezaReu/" title="Abre la demostración de la tienda">studiomonterroso.com/BellezaReu</a></p>
     </div>
@@ -210,6 +228,7 @@
   </div>
 </section>
 </main>
-<script src="cotizacion.js?v=4"></script>
+<script src="intro-m.js?v=6"></script>
+<script src="cotizacion.js?v=6"></script>
 </body>
 </html>
