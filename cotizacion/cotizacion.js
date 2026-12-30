@@ -4,10 +4,10 @@ function elegir(n) {
   const [nombre, precio] = PLANES[n];
   botones.forEach((b, k) => {
     b.setAttribute("aria-pressed", k === n);
-    b.textContent = k === n ? "Plan elegido" : "Elegir este plan";
+    b.textContent = k === n ? "Plan seleccionado" : "Seleccionar plan";
   });
-  document.getElementById("elegido").innerHTML = `Plan elegido: <b>${nombre}, ${precio} al mes</b>`;
-  document.getElementById("escribir").href = "https://wa.me/50237645139?text=" + encodeURIComponent(`Buen día, Antonio. Revisé la cotización de Belleza_Reu y me interesa el plan ${nombre} (${precio} al mes, instalación Q600).`);
+  document.getElementById("elegido").innerHTML = `Plan seleccionado: <b>${nombre}, ${precio} al mes</b>`;
+  document.getElementById("escribir").href = "https://wa.me/50237645139?text=" + encodeURIComponent(`Buen día. Revisé la cotización de la tienda en línea de Belleza_Reu y me interesa el plan ${nombre} (${precio} al mes, instalación Q600).`);
 }
 botones.forEach((b, k) => b.addEventListener("click", () => elegir(k)));
 elegir(1);
