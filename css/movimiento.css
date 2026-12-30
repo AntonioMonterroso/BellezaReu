@@ -1,0 +1,35 @@
+.espera { opacity: 0; transform: translateY(22px); }
+.llega { transition: opacity 640ms var(--ease-out) calc(var(--orden, 0) * 60ms), transform 640ms var(--ease-out) calc(var(--orden, 0) * 60ms); }
+@keyframes sube { from { opacity: 0; transform: translateY(26px); } }
+@keyframes asoma { from { opacity: 0; translate: 0 48px; } }
+@keyframes nace { from { opacity: 0; transform: translateY(12px); } }
+.portada h1 span { display: block; animation: sube 700ms var(--ease-out) backwards; }
+.portada h1 span:nth-child(2) { animation-delay: 60ms; }
+.portada h1 span:nth-child(3) { animation-delay: 120ms; }
+.portada-texto > p { animation: sube 700ms var(--ease-out) 180ms backwards; }
+.portada-botones { animation: sube 700ms var(--ease-out) 240ms backwards; }
+.portada-fotos img { animation: asoma 800ms var(--ease-out) 80ms backwards; }
+.portada-fotos .f1, .portada-fotos .f3 { animation-delay: 160ms; }
+#tz-escena .tz-fila button { animation: nace 420ms var(--ease-out) calc(var(--k) * 40ms) backwards; }
+#tz-escena .tz-paleta { animation: aparece 420ms var(--ease-out); }
+.prod-foto img { transition: transform 420ms var(--ease-out); }
+.boton svg { transition: transform 160ms var(--ease-out); }
+.bolsa span { animation: cuenta 220ms var(--ease-out); }
+@keyframes cuenta { from { opacity: 0; transform: scale(.8); } }
+.stock.pocas::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: currentColor; margin-right: 7px; }
+::view-transition-old(root) { animation: 140ms var(--ease-out) both sale; }
+::view-transition-new(root) { animation: 260ms var(--ease-out) both entra-vista; }
+@keyframes sale { to { opacity: 0; } }
+@keyframes entra-vista { from { opacity: 0; } }
+@media (hover: hover) and (pointer: fine) {
+  .prod-foto:hover img { transform: scale(1.035); }
+  .tz-fila button:not(.activo):hover img { opacity: 1; }
+  .tz-muestras label:hover span { transform: scale(1.06); }
+  .zona-titulo a:hover svg { transform: translateX(4px); }
+  .zona-titulo a svg { transition: transform 160ms var(--ease-out); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .espera { transform: none; }
+  .portada h1 span, .portada-texto > p, .portada-botones, .portada-fotos img, #tz-escena .tz-fila button, .bolsa span { animation-name: aparece; animation-delay: 0ms; }
+  .prod-foto:hover img, .tz-muestras label:hover span { transform: none; }
+}
