@@ -33,6 +33,17 @@
       </div>
     </section>`;
 
+  let listas = 0;
+  function precargar() {
+    if (listas++) return;
+    const ojo = new IntersectionObserver(es => {
+      if (!es.some(e => e.isIntersecting)) return;
+      ojo.disconnect();
+      const src = tipos.flatMap(x => Array.from({ length: x.foto === "sombra" ? paleta.length : db.buscar("productos", x.id).tonos.length }, (_, k) => `img/tonos/${x.foto}${k + 1}.webp`));
+      [...src, "img/productos/p11.webp"].forEach(u => { new Image().src = u; });
+    }, { rootMargin: "900px" });
+    ojo.observe(document.getElementById("tonos"));
+  }
   function marcar() {
     const s = document.getElementById("tz-escena"), [n, c] = tonos()[i];
     s.style.setProperty("--c", c);
@@ -41,13 +52,14 @@
     if (aro) { aro.style.setProperty("--x", paleta[i][0] / 1069 * 100); aro.style.setProperty("--y", paleta[i][1] / 1131 * 100); }
     document.querySelector(".tz-actual").innerHTML = esPaleta() ? `Sombra <b>${n}</b> de ${paleta.length}, incluidas en la paleta` : `Tono <b>${esc(n)}</b>, ${i + 1} de ${tonos().length}`;
     document.querySelectorAll('[name="tz"]').forEach((r, k) => { r.checked = k === i; });
+    precargar();
   }
   function tipo(n) {
     if (n === t) return;
     t = n; i = 0;
     document.getElementById("tz-escena").innerHTML = escena();
     document.getElementById("tz-panel").innerHTML = panel();
-    document.querySelectorAll("[data-tipo]").forEach((b, k) => b.setAttribute("aria-pressed", k === t));
+    document.querySelectorAll("#tonos button[data-tipo]").forEach((b, k) => b.setAttribute("aria-pressed", k === t));
     marcar();
   }
   main.addEventListener("click", e => {

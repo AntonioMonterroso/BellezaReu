@@ -98,11 +98,11 @@
 
   function html({ tipo, color, items, peluche }) {
     const z = zonas[tipo], [a, f] = capas(tipo, color), capa = (src, c) => `<img class="capa ${c}" src="${src}" alt="" style="top:${-z.y0 / z.alto * 100}%">`;
-    return `<div class="escena de-${tipo}" data-tipo="${tipo}" style="--razon:${1400 / z.alto}">${capa(a, "atras")}${colocar(lista(items, peluche), tipo).map(o => `<img class="pieza${o.p.foto ? " estampa" : ""}" data-k="${o.p.k}" src="${o.p.src}" alt="" style="${estilo(o, z)}">`).join("")}${capa(f, "frente")}</div>`;
+    return `<div class="escena de-${tipo}" data-forma="${tipo}" style="--razon:${1400 / z.alto}">${capa(a, "atras")}${colocar(lista(items, peluche), tipo).map(o => `<img class="pieza${o.p.foto ? " estampa" : ""}" data-k="${o.p.k}" src="${o.p.src}" alt="" style="${estilo(o, z)}">`).join("")}${capa(f, "frente")}</div>`;
   }
   function montar(caja, r) {
     const antes = caja.querySelector(".escena");
-    if (!antes || antes.dataset.tipo !== r.tipo) { caja.innerHTML = html(r); return; }
+    if (!antes || antes.dataset.forma !== r.tipo) { caja.innerHTML = html(r); return; }
     const z = zonas[r.tipo], src = capas(r.tipo, r.color), frente = antes.querySelector(".frente");
     antes.querySelectorAll(".capa").forEach((c, i) => { if (c.getAttribute("src") !== src[i]) c.src = src[i]; });
     const viejas = new Map([...antes.querySelectorAll(".pieza")].map(e => [e.dataset.k, [e, e.getBoundingClientRect(), e.offsetWidth]]));

@@ -112,6 +112,7 @@
   .tz-muestras span { width: 48px; }
   .tz-muestras.de-paleta span { width: 100%; }
   #tz-panel { min-height: 420px; }
+  .de-rubor img { height: min(44%, 38vw); }
   .tz-pie .boton { flex: 1; padding: 12px 16px; }
   .tz-panel .fichas { gap: 6px; }
   .tz-panel .fichas button { padding: 8px 12px; font-size: .9375rem; }
