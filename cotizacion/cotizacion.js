@@ -1,7 +1,11 @@
-const PLANES = [["Tienda en línea", "Q290"], ["Tienda con inventario", "Q350"]];
+const PLANES = [["Tienda en línea", 290], ["Tienda con inventario", 350]], APP = 100;
+const app = document.getElementById("app");
+let plan = 1;
 const botones = [...document.querySelectorAll("[data-plan]")];
 function elegir(n) {
-  const [nombre, precio] = PLANES[n];
+  plan = n;
+  const nombre = PLANES[n][0] + (app.checked ? " y aplicación instalable" : "");
+  const precio = "Q" + (PLANES[n][1] + (app.checked ? APP : 0));
   botones.forEach((b, k) => {
     b.setAttribute("aria-pressed", k === n);
     b.textContent = k === n ? "Plan seleccionado" : "Seleccionar plan";
@@ -10,7 +14,8 @@ function elegir(n) {
   document.getElementById("escribir").href = "https://wa.me/50237645139?text=" + encodeURIComponent(`Buen día. Revisé la cotización de la tienda en línea de Belleza_Reu y me interesa el plan ${nombre} (${precio} al mes, instalación Q600).`);
 }
 botones.forEach((b, k) => b.addEventListener("click", () => elegir(k)));
-elegir(1);
+app.addEventListener("change", () => elegir(plan));
+elegir(plan);
 
 const raiz = document.documentElement, CLAVE = "bellezareu.cotizacion.tema";
 document.getElementById("tema").addEventListener("click", () => {

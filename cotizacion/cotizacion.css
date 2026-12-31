@@ -116,6 +116,18 @@ figcaption b { display: block; color: var(--tinta); font-size: 1.125rem; }
 @media (hover: hover) and (pointer: fine) { .fuerte .boton:hover { background: #ffe3ed; } }
 .plan .boton[aria-pressed="true"]::before { content: ""; width: 14px; height: 7px; border: solid currentColor; border-width: 0 0 3px 3px; transform: translateY(-2px) rotate(-45deg); }
 
+.con-app { display: grid; grid-template-columns: 1fr 1.12fr; gap: 20px 40px; align-items: center; margin-top: 20px; padding: 28px 32px; border: 2px solid var(--acento); border-radius: 24px; }
+.con-app h3 + p { margin-top: 8px; }
+.con-app .mas { margin-top: 12px; font: 900 1.875rem/1.1 "Archivo", sans-serif; font-stretch: 84%; color: var(--acento); }
+.con-app label { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; margin-top: 10px; font-weight: 700; cursor: pointer; }
+.con-app input { width: 24px; height: 24px; margin: 0; flex: none; accent-color: var(--acento); cursor: pointer; }
+.con-app dl > div { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 14px 0; }
+.con-app dl > div + div { border-top: 1px solid var(--linea); }
+.con-app dt { font-weight: 700; }
+.con-app dt span { display: block; font-weight: 400; font-size: .9375rem; color: var(--suave); }
+.con-app dd { font: 900 2.25rem/1 "Archivo", sans-serif; font-stretch: 84%; white-space: nowrap; }
+.con-app dd small { margin-left: 6px; font: 600 1rem "Albert Sans", sans-serif; }
+
 .cubre { display: grid; grid-template-columns: 1fr 1fr; gap: 0 48px; margin-top: 32px; border-top: 2px solid var(--acento); }
 .cubre li { padding: 16px 0; border-bottom: 1px solid var(--linea); }
 .cubre .ancho { grid-column: 1 / -1; }
@@ -176,6 +188,7 @@ details p { padding: 0 32px 20px 0; max-width: 42em; }
   figcaption { margin: 0; }
   .planes, .cubre, .cambios-m, .pasos { grid-template-columns: 1fr; }
   .plan { padding: 26px 22px; }
+  .con-app { grid-template-columns: 1fr; padding: 24px 20px; }
   .fuerte { order: -1; }
   .cambios-m > div { padding: 24px 20px; }
   .demo-link { margin-left: 0; width: 100%; }
@@ -206,6 +219,7 @@ details p { padding: 0 32px 20px 0; max-width: 42em; }
   .qr { grid-template-columns: 128px 1fr; gap: 24px; align-items: center; margin-top: 36px; font-size: 13pt; }
   .qr img { width: 128px; border-radius: 12px; }
   .qr b { display: block; font-size: 16pt; }
+  #inversion .caja { padding-top: .5in; }
   #mensualidad { font-size: 10.5pt; }
   #mensualidad .caja { padding-top: .55in; }
   #mensualidad .cubre li { padding: 9px 0; }
@@ -219,7 +233,14 @@ details p { padding: 0 32px 20px 0; max-width: 42em; }
   .pantallas .telefono { max-width: none; border-width: 6px; border-radius: 28px; }
   .cubre li { padding: 12px 0; }
   .cambios-m > div { padding: 22px; }
-  .plan { padding: 28px 24px; }
+  .plan { padding: 20px 24px; }
+  .plan ul { margin: 14px 0 0; }
+  .plan li { padding-block: 4px; }
+  .plan li::before { top: .75em; }
+  .plan h3 + p { margin-bottom: 14px; }
+  .instalacion { margin-top: 24px; padding: 12px 0; }
+  .planes { margin-top: 20px; }
+  .con-app { padding: 18px 24px; }
   .segundo { margin-top: 52px; }
   summary { min-height: 0; padding: 14px 0 4px; }
   details p { padding-bottom: 14px; }
